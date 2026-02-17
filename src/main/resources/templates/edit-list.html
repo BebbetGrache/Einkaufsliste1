@@ -43,7 +43,9 @@
         </div>
         <button type="submit" class="btn btn-dark text-light border-secondary">submit</button>
       </form>
-      <button class="btn btn-secondary" type="reset">Reset</button>
+      <form th:action="@{/edit-list/reset}" method="post">
+        <button class="btn btn-secondary" type="submit">Reset</button>
+      </form>
     <table class="table table-dark">
       <thead>
         <tr>
@@ -58,7 +60,7 @@
         <td>Category</td>
         <td>Description</td>
       </tr>
-      <tr th:each="item: ${items}">
+      <tr th:each="item: ${itemList}">
         <td th:text="${item.title}"></td>
         <td th:text="${item.category}"></td>
         <td th:text="${item.description}"></td>
